@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>➕ Inserir Novo Livro</h1>
+    <p>Preencha os dados abaixo para adicionar um exemplar à biblioteca.</p>
+    <hr>
+
+    <form action="/livro/novo" method="POST" style="line-height: 2;">
+        <div>
+            <label for="titulo">Título do Livro:</label><br>
+            <input type="text" id="titulo" name="titulo" placeholder="Ex: O Alquimista" required style="width: 300px;">
+        </div>
+
+        <div>
+            <label for="autor">Nome do Autor:</label><br>
+            <input type="text" id="autor" name="autor" placeholder="Ex: Paulo Coelho" required style="width: 300px;">
+        </div>
+
+        <div>
+            <label for="ano">Ano de Lançamento:</label><br>
+            <input type="number" id="ano" name="ano" placeholder="Ex: 1988" required style="width: 100px;">
+        </div>
+
+        <br>
+        <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">
+            Salvar Livro
+        </button>
+        
+        <a href="/biblioteca" style="margin-left: 10px;">Voltar para a listagem</a>
+    </form>
+{% endblock %}

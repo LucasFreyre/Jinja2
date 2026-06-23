@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block titulo %}
+    <title>Minha Página</title>
+{% endblock %}
+{% block conteudo %}
+    <h1>Hello, World!</h1>
+{% endblock %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .form-section { margin-bottom: 30px; padding: 15px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Minha Biblioteca</h1>
+
+    <!-- FORMULÁRIO DE INSERÇÃO -->
+    <div class="form-section">
+        <h3>Inserir Novo Livro</h3>
+        <form action="/add" method="POST">
+            <input type="text" name="titulo" placeholder="Título" required>
+            <input type="text" name="autor" placeholder="Autor" required>
+            <button type="submit">Adicionar</button>
+        </form>
+    </div>
+
+    <!-- LISTAGEM E FORMULÁRIOS DE ATUALIZAÇÃO/DELEÇÃO -->
+    <h3>Livros Disponíveis</h3>
+    <table>
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Ações (Atualizar / Deletar)</th>
+        </tr>
+        {% for livro in livros %}
+        <tr>
+            <form action="/update/{{ livro.id }}" method="POST">
+                <td><input type="text" name="titulo" value="{{ livro.titulo }}"></td>
+                <td><input type="text" name="autor" value="{{ livro.autor }}"></td>
+                <td>
+                    <button type="submit">Salvar Alteração</button>
+            </form>
+                    <!-- FORMULÁRIO DE DELEÇÃO -->
+                    <form action="/delete/{{ livro.id }}" method="POST" style="display:inline;">
+                        <button type="submit" style="color:red;">Deletar</button>
+                    </form>
+                </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
